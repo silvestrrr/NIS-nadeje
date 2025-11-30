@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>StructREP NIS Plugin</title>
+  <style>
+    body {
+      font-family: Outfit, sans-serif;
+      padding: 24px;
+      width: 320px;
+      
+      background: #f5f2ed;
+      gap:16px;
+    }
+    h3 {
+      margin: 6px 0;
+      font-size: 18px;
+      margin-top: 2em;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+      padding: 4px 6px;
+      font-size: 13px;
+    }
+    button {
+      font-family: Outfit;
+      padding: 10px 30px;
+      font-size: 14px;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      cursor: pointer;
+      background: #25272d;
+      color: white;
+    }
+    #preview {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding: 18px;
+      border: none;
+      border-radius:16px;
+      filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.05));
+      background: #f9f9f9;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      cursor: text;
+      min-height: 40px;
+      font-size: 13px;
+    }
+    .page {
+      margin-bottom: 10px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: none;
+      filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.05));
+      padding: 18px;
+    }
+    .field {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .field input {
+      background-color: rgba(0,0,0,0);
+      border:none;
+      border-bottom: 1px solid black;
+      font-family: Outfit;
+    }
+    .field-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      margin-top:2em;
+    }
+    .radio-group-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .radio-option {
+      margin-bottom: 4px;
+    }
+    #calcResult {
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .calc-container {
+      margin-bottom: 4px;
+    }
+    .calc-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .calc-row select {
+      flex: 0 0 50px;
+    }
+    .calc-row input[type="number"] {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    #navRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+    .nav-button {
+      flex: 0 0 auto;
+      padding: 10px 30px;
+    }
+    /* faded look when disabled, but still occupying space */
+    .nav-button:disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+    #pageDots {
+      flex: 1;
+      text-align: center;
+      font-size: 14px;
+    }
+    #navHint {
+      margin-top: 16px;
+      font-size: 11px;
+      text-align: center;
+      color: #786b4e;
+    }
+    #copyButton,
+    #exportXmlButton {
+      width: 100%;
+    }
+    #copyButton{
+      margin-bottom:1em;
+      margin-top:1em;
+    }
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.4;
+  border-bottom-color: #b3b3b3; /* soften the underline a bit */
+  cursor: default;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+  </style>
+</head>
+<body>
+<h2> NIS Naděje</h2>
+  <!-- Dynamic pages generated from survey-config.json -->
+  <div id="pagesContainer"></div>
+  <!-- Final summary / confirmation page -->
+  <div id="summaryPage" class="page" style="display: none;">
+    <h3>Souhrn a potvrzení</h3>
+    <p style="font-size:13px;">Zkontrolujte údaje v náhledu a potvrďte.</p>
+    <label>
+      <input type="checkbox" id="confirmCheckbox">
+      Potvrzuji správné údaje a chci je exportovat.
+    </label>
+
+    <button id="copyButton">Kopírovat do schránky</button>
+    <button id="exportXmlButton" type="button">Exportovat do XML</button>
+  </div>
+
+  <!-- Navigation row -->
+  <div id="pageDots">●</div>
+  <div id="navRow">
+    <button id="prevPageButton" class="nav-button">Zpátky</button>
+    <button id="nextPageButton" class="nav-button">Další</button>
+  </div>
+  <div id="navHint">B = Zpátky, N = Další, C = Souhrn</div>
+
+  <!-- Shared preview -->
+  <h3>Náhled lékařské zprávy</h3>
+  <div id="preview" contenteditable="true">Diagnóza</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

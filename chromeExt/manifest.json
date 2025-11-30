@@ -1,0 +1,11 @@
+{
+  "name": "StructREP NIS Plugin",
+  "description": "Rozšíření pro vytváření strukturovaných radiologických zpráv v NIS. Šablony zrychlují psaní, čtení i analýzu dat radiology.",
+  "version": "0.1",
+  "manifest_version": 3,
+  "permissions": ["clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  }
+}

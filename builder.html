@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>NIS Naděje</title>
+  <style>
+    body {
+      font-family: Outfit, sans-serif;
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #f5f2ed;
+    }
+    h1 { margin: 0; font-size: 42px; font-weight:500; color:#373634;}
+    h2 { font-size: 18px; margin-top: 10px; font-weight:500; color: #9b9894;}
+    h3 { font-size: 15px; margin: 10px 0; }
+
+    .field {
+      border-radius: 16px;
+      border: none;
+      background: #cec7b8;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .field-title {
+      font-weight: 500;
+      font-size: 18px;
+      margin-bottom: 48px;
+    }
+
+    .field input {
+      background-color: rgba(0,0,0,0);
+      border:none;
+      border-bottom: 1px solid black;
+      font-family: Outfit;
+    }
+
+    label {
+      font-size: 13px;
+      display: block;
+      margin: 16px 0;
+    }
+
+    .page-card {
+      background: #fff;
+      border-radius: 16px;
+      border: none;
+      filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.05));
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+    .page-card.collapsed .page-content { display: none; }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .page-header-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+    .page-label {
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .page-header input {
+      flex: 1;
+      padding: 4px 8px;
+      font-size: 13px;
+      background-color: rgba(0,0,0,0);
+      border:none;
+      border-bottom: 1px solid rgb(220,210,200);
+      font-family: Outfit;
+    }
+
+    .field-card {
+      background: #f6f3f0;
+      border: none;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 8px;
+    }
+    .field-card input,
+    .field-card textarea,
+    .field-card select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 4px 6px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      background-color: rgba(0,0,0,0);
+      border:none;
+      border-bottom: 1px solid black;
+      font-family: Outfit;
+    }
+
+    .field-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Type selector styles */
+    .field-type-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .field-type-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .field-type-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .type-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(0,0,0,0);
+      cursor: pointer;
+      font-family: Outfit, sans-serif;
+      color:#3d3628;
+      min-width: 64px;
+      gap:8px;
+    }
+
+    .type-pill .type-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .type-pill svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .type-pill.is-active {
+      background: #786b4e;
+      color: #fff;
+      border-color: #25272d;
+    }
+
+    .field-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      white-space:nowrap;
+    }
+
+    .field-buttons {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+
+    .toolbar {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .buttons-bottom {
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: Outfit;
+      padding: 10px 30px;
+      font-size: 14px;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #25272d;
+      color: white;
+    }
+    button.danger {
+      background: #ff3b30;
+      color: white;
+    }
+    button.small { padding: 3px 8px; font-size: 12px; }
+
+    .condition-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+
+    .calc-mode-row {
+      display:flex;
+      gap:12px;
+      margin-top:4px;
+      margin-bottom:8px;
+      font-size:12px;
+      align-items:center;
+    }
+    .calc-mode-row label {
+      margin:0;
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+  </style>
+</head>
+<body>
+<h1>NIS Naděje</h1>
+<h2>StructREP</h2>
+
+<!-- PREVIEW SETTINGS -->
+<div class="field">
+  <div class="field-title">Nastavení</div>
+
+  <label>
+    ID nemocnice:
+    <input type="text" id="surveyCode" placeholder="NIS">
+  </label>
+
+  <label>
+    Oddělovač:
+    <input type="text" id="previewSeparator" placeholder=" - ">
+  </label>
+
+  <label>
+    Výchozí text:
+    <input type="text" id="previewFallback" placeholder="Prázdný report">
+  </label>
+</div>
+
+<!-- PAGES -->
+<div id="pagesContainer"></div>
+
+<div class="toolbar">
+  <button id="addPageBtn" class="primary">+ Přidat stránku</button>
+</div>
+
+<!-- JSON TOOLS -->
+<div class="buttons-bottom">
+  <button id="downloadBtn" class="primary">Stáhnout nastavení</button>
+  <button id="copyBtn">Kopírovat JSON</button>
+
+  <label>Načíst nastavení:
+    <input type="file" id="loadFile" accept=".json">
+  </label>
+
+  <label>Přidat nastavení:
+    <input type="file" id="mergeFile" accept=".json" multiple>
+  </label>
+
+  <span id="status"></span>
+</div>
+
+<textarea id="jsonOutput" readonly style="width:100%;height:260px;font-family:monospace;font-size:12px;"></textarea>
+
+<script>
+/* ============================================================
+   DATA MODEL
+============================================================ */
+
+let pageCounter = 1;
+let fieldCounter = 1;
+
+const config = {
+  code: "",
+  preview: {
+    separator: " - ",
+    fallback: "Prázdný report"
+  },
+  pages: []
+};
+
+function newPage() {
+  return {
+    id: "page-" + pageCounter++,
+    title: "Název",
+    collapsed: false,
+    showIf: [],
+    fields: []
+  };
+}
+
+function newField(type = "text") {
+  const f = {
+    id: "field-" + fieldCounter++,
+    type,
+    label: "",
+    placeholder: "",
+    previewKey: "",
+    includeInPreview: false,
+    defaultValue: "",
+    options: [] // radio only
+  };
+
+  if (type === "calc") {
+    f.formula = "n + n";      // ONLY calc has formula
+    f.calcMode = "formula";   // default mode
+  }
+
+  return f;
+}
+
+/* ============================================================
+   RADIO OPTIONS HELPERS
+   Syntax per line:
+   [*] SHORT_LABEL [ | LONG_TEXT_FOR_PREVIEW ]
+============================================================ */
+
+function parseRadioOptions(text) {
+  const lines = text.split("\n")
+    .map(l => l.trim())
+    .filter(l => l.length > 0);
+
+  return lines.map(line => {
+    let isDefault = false;
+    if (line.startsWith("*")) {
+      isDefault = true;
+      line = line.replace(/^\*\s*/, "");
+    }
+
+    let label = line;
+    let previewText = "";
+
+    const pipeIndex = line.indexOf("|");
+    if (pipeIndex !== -1) {
+      label = line.slice(0, pipeIndex).trim();
+      previewText = line.slice(pipeIndex + 1).trim();
+    }
+
+    return {
+      label,                // short label (also value)
+      value: label,         // short code used in branching / popup
+      previewText,          // long text into preview
+      default: isDefault
+    };
+  });
+}
+
+function radioOptionsToText(options) {
+  if (!Array.isArray(options)) return "";
+  return options.map(o => {
+    const star = o.default ? "* " : "";
+    const label = o.label || "";
+    const long = (o.previewText && o.previewText !== label)
+      ? " | " + o.previewText
+      : "";
+    return star + label + long;
+  }).join("\n");
+}
+
+/* ============================================================
+   UI RENDERING
+============================================================ */
+
+function renderJson() {
+  document.getElementById("jsonOutput").value =
+    JSON.stringify(config, null, 2);
+}
+
+function setStatus(msg) {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  if (msg) setTimeout(() => {
+    if (el.textContent === msg) el.textContent = "";
+  }, 2000);
+}
+
+function getAllFieldSummaries() {
+  const list = [];
+  config.pages.forEach(p => {
+    p.fields.forEach(f => {
+      list.push({ id: f.id, label: f.label || f.id });
+    });
+  });
+  return list;
+}
+
+function renderPages() {
+  const container = document.getElementById("pagesContainer");
+  container.innerHTML = "";
+
+  if (!config.pages.length) {
+    container.innerHTML =
+      '<p style="font-style:italic;color:#666;">Žádné stránky. Klikněte na „Přidat stránku“.</p>';
+    return;
+  }
+
+  const allFields = getAllFieldSummaries();
+
+  config.pages.forEach((page, pageIndex) => {
+    const card = document.createElement("div");
+    card.className = "page-card";
+    if (page.collapsed) card.classList.add("collapsed");
+    card.dataset.pageIndex = pageIndex;
+
+    /* ---- HEADER ---- */
+    const header = document.createElement("div");
+    header.className = "page-header";
+
+    const mainHeader = document.createElement("div");
+    mainHeader.className = "page-header-main";
+
+    const pageLabel = document.createElement("span");
+    pageLabel.className = "page-label";
+    pageLabel.textContent = "Stránka " + (pageIndex + 1) + ":";
+
+    const collapseBtn = document.createElement("button");
+    collapseBtn.className = "small";
+    collapseBtn.textContent = page.collapsed ? "+" : "−";
+
+    const titleInput = document.createElement("input");
+    titleInput.value = page.title;
+    titleInput.placeholder = "Titulek stránky…";
+
+    mainHeader.appendChild(collapseBtn);
+    mainHeader.appendChild(pageLabel);
+    mainHeader.appendChild(titleInput);
+
+    /* PAGE BUTTONS */
+    const btns = document.createElement("div");
+    btns.style.display = "flex";
+    btns.style.gap = "6px";
+
+    const upBtn = document.createElement("button");
+    upBtn.className = "small";
+    upBtn.textContent = "▲";
+    upBtn.disabled = pageIndex === 0;
+
+    const downBtn = document.createElement("button");
+    downBtn.className = "small";
+    downBtn.textContent = "▼";
+    downBtn.disabled = pageIndex === config.pages.length - 1;
+
+    const delBtn = document.createElement("button");
+    delBtn.className = "small danger";
+    delBtn.textContent = "Smazat";
+
+    btns.appendChild(upBtn);
+    btns.appendChild(downBtn);
+    btns.appendChild(delBtn);
+
+    header.appendChild(mainHeader);
+    header.appendChild(btns);
+    card.appendChild(header);
+
+    /* ---- CONTENT ---- */
+    const content = document.createElement("div");
+    content.className = "page-content";
+
+    /* ----- BRANCHING ----- */
+    const condBlock = document.createElement("div");
+    condBlock.style.marginBottom = "16px";
+    condBlock.style.marginTop = "16px";
+    condBlock.innerHTML = `
+      <div><strong>Podmínky</strong></div>
+      <div style="font-size:12px;color:#888;margin-bottom:4px;">
+        Pokud nejsou žádné podmínky, stránka je vždy viditelná.
+      </div>
+    `;
+
+    const condList = document.createElement("div");
+
+    page.showIf.forEach((cond, condIndex) => {
+      const row = document.createElement("div");
+      row.className = "condition-row";
+      row.dataset.condIndex = condIndex;
+
+      /* Field selector */
+      const sel = document.createElement("select");
+      sel.className = "cond-field-select";
+      sel.style.flex = "1";
+      const optEmpty = document.createElement("option");
+      optEmpty.value = "";
+      optEmpty.textContent = "(vyberte pole)";
+      sel.appendChild(optEmpty);
+
+      const fieldIds = new Set();
+      allFields.forEach(f => {
+        const o = document.createElement("option");
+        o.value = f.id;
+        o.textContent = `${f.label} (${f.id})`;
+        if (cond.fieldId === f.id) o.selected = true;
+        sel.appendChild(o);
+        fieldIds.add(f.id);
+      });
+
+      /* Unknown field fallback */
+      if (cond.fieldId && !fieldIds.has(cond.fieldId)) {
+        const o = document.createElement("option");
+        o.value = cond.fieldId;
+        o.textContent = `(neznámé pole) ${cond.fieldId}`;
+        o.selected = true;
+        sel.appendChild(o);
+      }
+
+      /* Operator */
+      const op = document.createElement("select");
+      op.className = "cond-op-select";
+      op.style.width = "80px";
+      ["equals", "notEquals"].forEach(v => {
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = v === "equals" ? "=" : "≠";
+        if ((cond.operator || "equals") === v) o.selected = true;
+        op.appendChild(o);
+      });
+
+      /* Value */
+      const val = document.createElement("input");
+      val.type = "text";
+      val.placeholder = "Hodnota";
+      val.value = cond.value || "";
+
+      /* Delete */
+      const del = document.createElement("button");
+      del.className = "small danger";
+      del.textContent = "×";
+
+      row.appendChild(sel);
+      row.appendChild(op);
+      row.appendChild(val);
+      row.appendChild(del);
+
+      condList.appendChild(row);
+    });
+
+    condBlock.appendChild(condList);
+
+    const addCond = document.createElement("button");
+    addCond.className = "small";
+    addCond.textContent = "+ Přidat podmínku";
+    condBlock.appendChild(addCond);
+    content.appendChild(condBlock);
+
+    /* ----- FIELDS ----- */
+    page.fields.forEach((field, fieldIndex) => {
+      const fCard = document.createElement("div");
+      fCard.className = "field-card";
+      fCard.dataset.fieldIndex = fieldIndex;
+
+      /* TOP ROW (type + preview + buttons) */
+      const topRow = document.createElement("div");
+      topRow.className = "field-top-row";
+
+      const typeWrap = document.createElement("div");
+      typeWrap.className = "field-type-wrap";
+
+      const typeTitle = document.createElement("div");
+      typeTitle.className = "field-type-title";
+      typeTitle.textContent = "Typ otázky";
+
+      const typeSwitch = document.createElement("div");
+      typeSwitch.className = "field-type-switch";
+
+      /* --- ICON CONFIG (SVGs) --- */
+      const TYPE_CONFIG = {
+        text: {
+          label: "Text",
+          svg: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h10M4 17h7"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round" />
+            </svg>
+          `
+        },
+        date: {
+          label: "Datum",
+          svg: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="7" width="16" height="13" rx="2" ry="2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8" />
+              <path d="M9 4v4M15 4v4M4 11h16"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round" />
+            </svg>
+          `
+        },
+        radio: {
+          label: "Výběr",
+          svg: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8" />
+              <circle cx="12" cy="12" r="3"
+                      fill="currentColor" />
+            </svg>
+          `
+        },
+        calc: {
+          label: "Výpočet",
+          svg: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 7h8M10 11h4M9 15h6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round" />
+              <rect x="6" y="4" width="12" height="16" rx="2" ry="2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6" />
+            </svg>
+          `
+        }
+      };
+
+      Object.entries(TYPE_CONFIG).forEach(([typeKey, cfg]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "type-pill";
+        btn.dataset.type = typeKey;
+        btn.innerHTML = `
+          ${cfg.svg}
+          <span class="type-label">${cfg.label}</span>
+        `;
+        if (field.type === typeKey) {
+          btn.classList.add("is-active");
+        }
+        typeSwitch.appendChild(btn);
+      });
+
+      typeWrap.appendChild(typeTitle);
+      typeWrap.appendChild(typeSwitch);
+
+      const previewWrap = document.createElement("label");
+      previewWrap.className = "field-preview-wrap";
+      const prev = document.createElement("input");
+      prev.type = "checkbox";
+      prev.checked = field.includeInPreview === true;
+      previewWrap.appendChild(prev);
+      previewWrap.append("Zobrazit v náhledu");
+
+      const fbtns = document.createElement("div");
+      fbtns.className = "field-buttons";
+
+      const fup = document.createElement("button");
+      fup.className = "small";
+      fup.textContent = "▲";
+      fup.disabled = fieldIndex === 0;
+
+      const fdown = document.createElement("button");
+      fdown.className = "small";
+      fdown.textContent = "▼";
+      fdown.disabled = fieldIndex === page.fields.length - 1;
+
+      const fdel = document.createElement("button");
+      fdel.className = "small danger";
+      fdel.textContent = "Smazat";
+
+      fbtns.appendChild(fup);
+      fbtns.appendChild(fdown);
+      fbtns.appendChild(fdel);
+
+      topRow.appendChild(typeWrap);
+      topRow.appendChild(previewWrap);
+      topRow.appendChild(fbtns);
+
+      fCard.appendChild(topRow);
+
+      /* Label */
+      const labelWrap = document.createElement("label");
+      labelWrap.textContent = "Popisek (label):";
+      const labelInput = document.createElement("input");
+      labelInput.placeholder = "Např. „Forma rakoviny“";
+      labelInput.value = field.label || "";
+      labelWrap.appendChild(labelInput);
+      fCard.appendChild(labelWrap);
+
+      /* ID */
+      const idWrap = document.createElement("label");
+      idWrap.textContent = "ID (pro kód / branching):";
+      const idInput = document.createElement("input");
+      idInput.placeholder = "např. formarakoviny";
+      idInput.value = field.id || "";
+      idWrap.appendChild(idInput);
+      fCard.appendChild(idWrap);
+
+      /* Default value */
+      const defWrap = document.createElement("label");
+      let defLabelText = "Výchozí hodnota:";
+      if (field.type === "date") {
+        defLabelText = 'Výchozí datum (YYYY-MM-DD nebo "today"):';
+      } else if (field.type === "radio") {
+        defLabelText = "Výchozí hodnota (value jedné z možností, pokud žádná nemá „default“):";
+      } else if (field.type === "calc") {
+        defLabelText = "Výchozí číslo (volitelné – použito pro n v obecném vzorci):";
+      }
+      defWrap.textContent = defLabelText;
+      const defInput = document.createElement("input");
+      defInput.placeholder = "";
+      defInput.value =
+        field.defaultValue !== undefined ? field.defaultValue : "";
+      defWrap.appendChild(defInput);
+      fCard.appendChild(defWrap);
+
+      /* Placeholder (text only) */
+      if (field.type === "text") {
+        const phWrap = document.createElement("label");
+        phWrap.textContent = "Placeholder (nápověda v poli):";
+        const ph = document.createElement("input");
+        ph.placeholder = "Např. „Napište podrobnosti“";
+        ph.value = field.placeholder || "";
+        phWrap.appendChild(ph);
+        fCard.appendChild(phWrap);
+        fCard._placeholder = ph;
+      }
+
+      /* Radio options */
+      if (field.type === "radio") {
+        const optWrap = document.createElement("label");
+        optWrap.textContent =
+          "Možnosti (každá na nový řádek, „* “ před možností = výchozí, „|“ pro delší text do náhledu):";
+        const ta = document.createElement("textarea");
+        ta.placeholder =
+          "A | Krátký / dlouhý text pro náhled\n* B | Nějaký hezčí popis";
+        ta.value = radioOptionsToText(field.options);
+        optWrap.appendChild(ta);
+        fCard.appendChild(optWrap);
+        fCard._optionsTa = ta;
+      }
+
+      /* CALC FORMULA / MODE TOGGLE */
+      if (field.type === "calc") {
+        const mode = field.calcMode || "formula";
+
+        const modeTitle = document.createElement("div");
+        modeTitle.style.fontSize = "12px";
+        modeTitle.style.marginTop = "8px";
+        modeTitle.textContent = "Režim výpočtu:";
+        fCard.appendChild(modeTitle);
+
+        const modeRow = document.createElement("div");
+        modeRow.className = "calc-mode-row";
+
+        const mFormulaLabel = document.createElement("label");
+        const mFormula = document.createElement("input");
+        mFormula.type = "radio";
+        mFormula.name = `calc-mode-${pageIndex}-${fieldIndex}`;
+        mFormula.value = "formula";
+        mFormula.className = "calc-mode-radio";
+        if (mode === "formula" || !mode) mFormula.checked = true;
+        mFormulaLabel.appendChild(mFormula);
+        mFormulaLabel.appendChild(document.createTextNode("Obecný vzorec"));
+
+        const mEllipLabel = document.createElement("label");
+        const mEllip = document.createElement("input");
+        mEllip.type = "radio";
+        mEllip.name = `calc-mode-${pageIndex}-${fieldIndex}`;
+        mEllip.value = "ellipsoid";
+        mEllip.className = "calc-mode-radio";
+        if (mode === "ellipsoid") mEllip.checked = true;
+        mEllipLabel.appendChild(mEllip);
+        mEllipLabel.appendChild(document.createTextNode("Objem elipsoidu (a, b, c)"));
+
+        modeRow.appendChild(mFormulaLabel);
+        modeRow.appendChild(mEllipLabel);
+        fCard.appendChild(modeRow);
+
+        if (mode === "formula") {
+          const fWrap = document.createElement("label");
+          fWrap.textContent = 'Vzorec (např. n + n * n):';
+          const fa = document.createElement("input");
+          fa.placeholder = "např. n * n * n";
+          fa.value = field.formula || "n + n";
+          fWrap.appendChild(fa);
+          fCard.appendChild(fWrap);
+
+          const help = document.createElement("p");
+          help.style.fontSize = "12px";
+          help.style.color = "#555";
+          help.textContent =
+            "Vzorec používá pouze „n“ a operátory + - * /. Počet „n“ určuje počet čísel v otázce.";
+          fCard.appendChild(help);
+
+          fCard._formula = fa;
+        } else {
+          const help = document.createElement("p");
+          help.style.fontSize = "12px";
+          help.style.color = "#555";
+          help.textContent =
+            "Režim elipsoidu: V = 4/3 · π · a · b · c. V popupu se zobrazí tři čísla (a, b, c).";
+          fCard.appendChild(help);
+        }
+      }
+
+      fCard._label = labelInput;
+      fCard._id = idInput;
+      fCard._default = defInput;
+      fCard._preview = prev;
+
+      content.appendChild(fCard);
+    });
+
+    /* Add field button */
+    const addFieldBtn = document.createElement("button");
+    addFieldBtn.className = "small primary";
+    addFieldBtn.textContent = "+ Přidat otázku";
+    content.appendChild(addFieldBtn);
+
+    card.appendChild(content);
+    container.appendChild(card);
+  });
+}
+
+/* ============================================================
+   EVENT HANDLERS
+============================================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const separatorInput = document.getElementById("previewSeparator");
+  const fallbackInput = document.getElementById("previewFallback");
+  const surveyCodeInput = document.getElementById("surveyCode");
+  const addPageBtn = document.getElementById("addPageBtn");
+  const pagesContainer = document.getElementById("pagesContainer");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const loadFileInput = document.getElementById("loadFile");
+  const mergeFileInput = document.getElementById("mergeFile");
+
+  separatorInput.value = config.preview.separator;
+  fallbackInput.value = config.preview.fallback;
+  surveyCodeInput.value = config.code || "";
+
+  renderPages();
+  renderJson();
+
+  separatorInput.addEventListener("input", () => {
+    config.preview.separator = separatorInput.value || " - ";
+    renderJson();
+  });
+  fallbackInput.addEventListener("input", () => {
+    config.preview.fallback = fallbackInput.value || "Prázdný report";
+    renderJson();
+  });
+  surveyCodeInput.addEventListener("input", () => {
+    config.code = surveyCodeInput.value.trim();
+    renderJson();
+  });
+
+  /* Add Page */
+  addPageBtn.addEventListener("click", () => {
+    config.pages.push(newPage());
+    renderPages();
+    renderJson();
+    setStatus("Stránka přidána");
+  });
+
+  /* INPUT HANDLING */
+  pagesContainer.addEventListener("input", (e) => {
+    const pEl = e.target.closest(".page-card");
+    if (!pEl) return;
+    const page = config.pages[parseInt(pEl.dataset.pageIndex)];
+
+    /* Page title */
+    if (e.target.placeholder === "Titulek stránky…") {
+      page.title = e.target.value;
+      return renderJson();
+    }
+
+    /* Condition value */
+    const condRow = e.target.closest(".condition-row");
+    if (condRow && e.target.tagName === "INPUT" && !e.target.closest(".field-card")) {
+      const idx = parseInt(condRow.dataset.condIndex);
+      page.showIf[idx].value = e.target.value;
+      return renderJson();
+    }
+
+    /* Field edits */
+    const fEl = e.target.closest(".field-card");
+    if (!fEl) return;
+    const field = page.fields[parseInt(fEl.dataset.fieldIndex)];
+
+    if (e.target === fEl._label) {
+      field.label = e.target.value;
+    } else if (e.target === fEl._id) {
+      field.id = e.target.value;
+    } else if (e.target === fEl._default) {
+      field.defaultValue = e.target.value;
+    } else if (fEl._placeholder && e.target === fEl._placeholder) {
+      field.placeholder = e.target.value;
+    } else if (fEl._optionsTa && e.target === fEl._optionsTa) {
+      field.options = parseRadioOptions(e.target.value);
+    } else if (fEl._formula && e.target === fEl._formula) {
+      field.formula = e.target.value;
+    }
+
+    renderJson();
+  });
+
+  /* CHANGE HANDLING */
+  pagesContainer.addEventListener("change", (e) => {
+    const pEl = e.target.closest(".page-card");
+    if (!pEl) return;
+    const page = config.pages[parseInt(pEl.dataset.pageIndex)];
+
+    const condRow = e.target.closest(".condition-row");
+
+    /* Condition field select */
+    if (condRow && e.target.classList.contains("cond-field-select")) {
+      const idx = parseInt(condRow.dataset.condIndex);
+      page.showIf[idx].fieldId = e.target.value;
+      renderJson();
+      return;
+    }
+
+    /* Condition operator select */
+    if (condRow && e.target.classList.contains("cond-op-select")) {
+      const idx = parseInt(condRow.dataset.condIndex);
+      page.showIf[idx].operator = e.target.value || "equals";
+      renderJson();
+      return;
+    }
+
+    /* Calc mode toggle */
+    const fEl = e.target.closest(".field-card");
+    if (fEl && e.target.classList.contains("calc-mode-radio")) {
+      const field = page.fields[parseInt(fEl.dataset.fieldIndex)];
+      field.calcMode = e.target.value || "formula";
+      // ensure formula exists if switching to formula
+      if (field.calcMode === "formula" && !field.formula) {
+        field.formula = "n + n";
+      }
+      renderPages();
+      renderJson();
+      return;
+    }
+
+    /* Preview checkbox */
+    if (fEl && e.target === fEl._preview) {
+      const field = page.fields[parseInt(fEl.dataset.fieldIndex)];
+      field.includeInPreview = e.target.checked;
+      field.previewKey = e.target.checked ? "include" : "";
+      renderJson();
+      return;
+    }
+  });
+
+  /* CLICK HANDLING (buttons) */
+  pagesContainer.addEventListener("click", (e) => {
+    const pEl = e.target.closest(".page-card");
+    if (!pEl) return;
+    const pageIndex = parseInt(pEl.dataset.pageIndex);
+    const page = config.pages[pageIndex];
+
+    const fEl = e.target.closest(".field-card");
+
+    /* Collapse */
+    if (e.target.textContent === "−" || e.target.textContent === "+") {
+      page.collapsed = !page.collapsed;
+      renderPages();
+      renderJson();
+      return;
+    }
+
+    /* Page buttons (only when not inside field) */
+    if (!fEl && e.target.textContent === "▲") {
+      if (pageIndex > 0) {
+        [config.pages[pageIndex - 1], config.pages[pageIndex]] =
+          [config.pages[pageIndex], config.pages[pageIndex - 1]];
+      }
+      renderPages(); renderJson();
+      return;
+    }
+    if (!fEl && e.target.textContent === "▼") {
+      if (pageIndex < config.pages.length - 1) {
+        [config.pages[pageIndex], config.pages[pageIndex + 1]] =
+          [config.pages[pageIndex + 1], config.pages[pageIndex]];
+      }
+      renderPages(); renderJson();
+      return;
+    }
+    if (!fEl && e.target.textContent === "Smazat") {
+      if (confirm("Smazat stránku?")) {
+        config.pages.splice(pageIndex, 1);
+        renderPages(); renderJson();
+      }
+      return;
+    }
+
+    /* Field type change (icon pills) */
+    const typeBtn = e.target.closest(".type-pill");
+    if (typeBtn && fEl) {
+      const fieldIndex = parseInt(fEl.dataset.fieldIndex);
+      const field = page.fields[fieldIndex];
+      const newType = typeBtn.dataset.type;
+
+      if (field.type !== newType) {
+        field.type = newType;
+
+        if (newType !== "radio") field.options = [];
+        if (newType !== "text") field.placeholder = "";
+
+        if (newType === "calc") {
+          if (!field.formula) field.formula = "n + n";
+          if (!field.calcMode) field.calcMode = "formula";
+        } else {
+          delete field.formula;
+          delete field.calcMode;
+        }
+
+        renderPages();
+        renderJson();
+      }
+      return;
+    }
+
+    /* Field delete/move */
+    if (fEl) {
+      const fieldIndex = parseInt(fEl.dataset.fieldIndex);
+
+      if (e.target.textContent === "▲") {
+        if (fieldIndex > 0) {
+          const arr = page.fields;
+          [arr[fieldIndex - 1], arr[fieldIndex]] =
+            [arr[fieldIndex], arr[fieldIndex - 1]];
+        }
+        renderPages(); renderJson();
+        return;
+      }
+      if (e.target.textContent === "▼") {
+        if (fieldIndex < page.fields.length - 1) {
+          const arr = page.fields;
+          [arr[fieldIndex], arr[fieldIndex + 1]] =
+            [arr[fieldIndex + 1], arr[fieldIndex]];
+        }
+        renderPages(); renderJson();
+        return;
+      }
+      if (e.target.textContent === "Smazat") {
+        if (confirm("Smazat otázku?")) {
+          page.fields.splice(fieldIndex, 1);
+          renderPages(); renderJson();
+        }
+        return;
+      }
+    }
+
+    /* Add condition */
+    if (e.target.textContent === "+ Přidat podmínku") {
+      page.showIf.push({ fieldId: "", operator: "equals", value: "" });
+      renderPages(); renderJson();
+      return;
+    }
+
+    /* Add field */
+    if (e.target.textContent === "+ Přidat otázku") {
+      page.fields.push(newField("text"));
+      renderPages(); renderJson();
+      return;
+    }
+  });
+
+  /* DOWNLOAD JSON */
+  downloadBtn.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(config, null, 2)], {
+      type: "application/json"
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "survey-config.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatus("Staženo");
+  });
+
+  /* COPY JSON */
+  copyBtn.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(JSON.stringify(config, null, 2));
+    setStatus("Zkopírováno");
+  });
+
+  /* LOAD JSON (replace) */
+  loadFileInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+
+        /* RESET */
+        pageCounter = 1;
+        fieldCounter = 1;
+
+        config.preview.separator =
+          parsed.preview?.separator || " - ";
+        config.preview.fallback =
+          parsed.preview?.fallback || "Prázdný report";
+        config.code = parsed.code || "";
+
+        config.pages = [];
+
+        (parsed.pages || []).forEach((p) => {
+          const newP = newPage();
+          newP.id = p.id || newP.id;
+          newP.title = p.title || "";
+          newP.collapsed = !!p.collapsed;
+
+          // showIf OR legacy conditions
+          const rawConds = Array.isArray(p.showIf)
+            ? p.showIf
+            : Array.isArray(p.conditions)
+              ? p.conditions
+              : [];
+
+          newP.showIf = rawConds.map(c => ({
+            fieldId: c.fieldId || "",
+            operator: c.operator || "equals",
+            value: c.value != null ? String(c.value) : ""
+          }));
+
+          newP.fields = [];
+          (p.fields || []).forEach((f) => {
+            const nf = newField(f.type || "text");
+            nf.id = f.id || nf.id;
+            nf.label = f.label || "";
+            nf.placeholder = f.placeholder || "";
+            nf.previewKey = f.previewKey || "";
+            nf.includeInPreview = f.includeInPreview === true;
+            nf.defaultValue = f.defaultValue ?? "";
+
+            if (f.type === "radio") {
+              nf.options = f.options || [];
+            }
+            if (f.type === "calc") {
+              nf.formula = f.formula || "n + n";
+              nf.calcMode = f.calcMode || "formula";
+            }
+
+            newP.fields.push(nf);
+          });
+
+          config.pages.push(newP);
+        });
+
+        // update top controls from loaded config
+        separatorInput.value = config.preview.separator;
+        fallbackInput.value = config.preview.fallback;
+        surveyCodeInput.value = config.code || "";
+
+        renderPages();
+        renderJson();
+        setStatus("Úspěšně načteno");
+      } catch {
+        setStatus("Chyba");
+      }
+    };
+
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  /* MERGE JSON */
+  mergeFileInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          (parsed.pages || []).forEach((p) => {
+            const newP = newPage();
+            newP.title = p.title || "";
+            newP.collapsed = !!p.collapsed;
+
+            const rawConds = Array.isArray(p.showIf)
+              ? p.showIf
+              : Array.isArray(p.conditions)
+                ? p.conditions
+                : [];
+
+            newP.showIf = rawConds.map(c => ({
+              fieldId: c.fieldId || "",
+              operator: c.operator || "equals",
+              value: c.value != null ? String(c.value) : ""
+            }));
+
+            newP.fields = [];
+            (p.fields || []).forEach((f) => {
+              const nf = newField(f.type || "text");
+              nf.label = f.label || "";
+              nf.id = f.id || nf.id;
+              nf.placeholder = f.placeholder || "";
+              nf.defaultValue = f.defaultValue ?? "";
+              nf.includeInPreview = f.includeInPreview === true;
+              nf.previewKey = nf.includeInPreview ? "include" : "";
+
+              if (f.type === "radio") nf.options = f.options || [];
+              if (f.type === "calc") {
+                nf.formula = f.formula || "n + n";
+                nf.calcMode = f.calcMode || "formula";
+              }
+
+              newP.fields.push(nf);
+            });
+
+            config.pages.push(newP);
+          });
+
+          renderPages();
+          renderJson();
+          setStatus("Sloučeno");
+        } catch {
+          setStatus("Při sloučení nastala chyba");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    e.target.value = "";
+  });
+});
+</script>
+</body>
+</html>

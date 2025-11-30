@@ -1,0 +1,184 @@
+{
+  "code": "NIS",
+  "preview": {
+    "separator": ", ",
+    "fallback": "Prázdný report"
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "title": "Datum",
+      "collapsed": false,
+      "showIf": [],
+      "fields": [
+        {
+          "id": "field-1",
+          "type": "date",
+          "label": "Datum diagnózy",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "today",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Nález",
+      "collapsed": false,
+      "showIf": [],
+      "fields": [
+        {
+          "id": "field-2",
+          "type": "radio",
+          "label": "Diagnóza odhalila:",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "Diagnóza neodhalila žádná onemocnění",
+          "options": [
+            {
+              "label": "Zlomenina",
+              "value": "Zlomenina",
+              "previewText": "Pacient má zlomeninu",
+              "default": false
+            },
+            {
+              "label": "Tělísko",
+              "value": "Tělísko",
+              "previewText": "Nalezeno podezřelé tělízko",
+              "default": false
+            },
+            {
+              "label": "Vazy",
+              "value": "Vazy",
+              "previewText": "",
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Zlomenina",
+      "collapsed": false,
+      "showIf": [
+        {
+          "fieldId": "field-2",
+          "operator": "equals",
+          "value": "Zlomenina"
+        }
+      ],
+      "fields": [
+        {
+          "id": "field-3",
+          "type": "radio",
+          "label": "Typ zlomeniny",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "",
+          "options": [
+            {
+              "label": "kondyl femuru",
+              "value": "kondyl femuru",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "tibiální plato",
+              "value": "tibiální plato",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "proximální fibula",
+              "value": "proximální fibula",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "patela",
+              "value": "patela",
+              "previewText": "",
+              "default": false
+            }
+          ]
+        },
+        {
+          "id": "field-4",
+          "type": "radio",
+          "label": "Charakteristiky zlomeniny",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "",
+          "options": [
+            {
+              "label": "artikulační deprese",
+              "value": "artikulační deprese",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "dislokace fragmentů",
+              "value": "dislokace fragmentů",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "angulace fragmentů",
+              "value": "angulace fragmentů",
+              "previewText": "",
+              "default": false
+            },
+            {
+              "label": "otevřená zlomenina",
+              "value": "otevřená zlomenina",
+              "previewText": "",
+              "default": false
+            }
+          ]
+        },
+        {
+          "id": "field-5",
+          "type": "text",
+          "label": "Přidružená poranění měkkých tkání ",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "page-4",
+      "title": "Rozměry tělíska",
+      "collapsed": false,
+      "showIf": [
+        {
+          "fieldId": "field-2",
+          "operator": "equals",
+          "value": "Tělísko"
+        }
+      ],
+      "fields": [
+        {
+          "id": "field-6",
+          "type": "calc",
+          "label": "Velikost tělístka",
+          "placeholder": "",
+          "previewKey": "include",
+          "includeInPreview": true,
+          "defaultValue": "",
+          "options": [],
+          "formula": "ellipsoid",
+          "calcMode": "ellipsoid"
+        }
+      ]
+    }
+  ]
+}
